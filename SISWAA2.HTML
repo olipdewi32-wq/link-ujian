@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Ujian Online Siswa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f0f9ff 100%);
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1e293b;
+      user-select: none;
+    }
+    .exam-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(79, 70, 229, 0.08);
+    }
+    .top-accent {
+      height: 8px;
+      background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+      border-radius: 20px 20px 0 0;
+    }
+    .form-control, .form-select {
+      border-radius: 12px;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid #e2e8f0;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+    .opsi-box {
+      display: flex;
+      align-items: center;
+      padding: 14px 18px;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: white;
+    }
+    .opsi-box:hover {
+      border-color: #818cf8;
+      background-color: #f8fafc;
+    }
+    .opsi-box.terpilih {
+      border-color: #4f46e5;
+      background-color: #eef2ff;
+    }
+    .opsi-huruf {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin-right: 14px;
+      flex-shrink: 0;
+    }
+    .opsi-box.terpilih .opsi-huruf {
+      background: #4f46e5;
+      color: white;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .nav-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      color: white;
+      font-size: 0.85rem;
+      transition: transform 0.15s;
+    }
+    .nav-btn:hover { transform: scale(1.06); }
+    .nav-merah { background-color: #ef4444; }
+    .nav-hijau { background-color: #10b981; }
+  </style>
+</head>
+<body>
+
+<div class="container py-4" style="max-width: 960px;">
+
+  <!-- HALAMAN 1: IDENTITAS & PILIH MAPEL -->
+  <div id="halaman1" class="mx-auto" style="max-width: 640px;">
+    <div class="exam-card overflow-hidden">
+      <div class="top-accent"></div>
+      <div class="p-4 p-md-5">
+        <div class="text-center mb-4">
+          <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-4 mb-3" style="width: 64px; height: 64px; font-size: 1.8rem;">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+          <h2 class="fw-extrabold mb-1">Ujian Online Sekolah</h2>
+          <p class="text-muted small">Silakan lengkapi data peserta ujian dengan benar sebelum memulai</p>
+        </div>
+
+        <div class="alert alert-warning border-0 rounded-4 small mb-4" style="background-color: #fffbeb; color: #92400e;">
+          <div class="fw-bold mb-1"><i class="bi bi-shield-exclamation me-1"></i> Tata Tertib Ujian:</div>
+          Siswa dilarang berpindah tab atau keluar dari halaman ujian. Batas toleransi keluar adalah <strong>3 kali</strong>. Jika keluar <strong>lebih dari 3 kali</strong>, sistem akan menghentikan ujian dan mengirim jawaban secara otomatis.
+        </div>
+
+        <form id="formIdentitas">
+          <div class="mb-3">
+            <label class="form-label fw-bold small">Nama Lengkap Siswa <span class="text-danger">*</span></label>
+            <input type="text" id="nama" class="form-control" placeholder="Contoh: Ahmad Fauzan" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold small">Kelas / Kompetensi Keahlian <span class="text-danger">*</span></label>
+            <select id="kelas" class="form-select" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option value="TJKT">TJKT</option>
+              <option value="Otomotif">Otomotif</option>
+              <option value="Kimia Industri">Kimia Industri</option>
+              <option value="Farmasi">Farmasi</option>
+              <option value="Mesin">Mesin</option>
+            </select>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-bold small">Nomor Induk Siswa (NIS) <span class="text-danger">*</span></label>
+              <input type="text" id="nis" class="form-control" placeholder="Masukkan NIS" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold small">Nomor Absen <span class="text-danger">*</span></label>
+              <input type="number" id="absen" class="form-control" min="1" placeholder="Contoh: 15" required>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-bold small">Mata Pelajaran yang Diuji <span class="text-danger">*</span></label>
+            <select id="mapel" class="form-select" required>
+              <option value="">-- Pilih Mata Pelajaran --</option>
+              <option value="Matematika">Matematika</option>
+              <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+              <option value="Bahasa Inggris">Bahasa Inggris</option>
+              <option value="PPKN">PPKN</option>
+              <option value="Sejarah">Sejarah</option>
+              <option value="Kejuruan">Kejuruan</option>
+            </select>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" id="btnMulai" class="btn btn-primary btn-lg fw-bold rounded-4 py-3" style="background: linear-gradient(90deg, #4f46e5, #0ea5e9); border: none;">
+              Mulai Mengerjakan Ujian <i class="bi bi-arrow-right-circle ms-2"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 2: LEMBAR SOAL UJIAN -->
+  <div id="halaman2" class="d-none">
+    <div class="exam-card p-3 p-md-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <span class="badge bg-primary rounded-pill mb-1" id="badgeMapel">Mata Pelajaran</span>
+          <h5 class="fw-bold mb-0" id="headerNamaSiswa">Nama Siswa</h5>
+          <small class="text-muted" id="headerDetailSiswa">Kelas | NIS | Absen</small>
+        </div>
+        <div class="text-end">
+          <div class="badge bg-danger-subtle text-danger border border-danger px-3 py-2 rounded-pill fs-6" id="badgePelanggaran">
+            <i class="bi bi-eye-slash-fill me-1"></i> Keluar Halaman: 0 / 3
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div id="sectionPG" class="mb-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="badge bg-primary fs-6 rounded-3">I</span>
+            <h5 class="fw-bold mb-0">Soal Pilihan Ganda</h5>
+          </div>
+          <div id="wadahSoalPG"></div>
+        </div>
+
+        <div id="sectionUraian" class="mb-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="badge bg-success fs-6 rounded-3">II</span>
+            <h5 class="fw-bold mb-0">Soal Uraian</h5>
+          </div>
+          <div id="wadahSoalUraian"></div>
+        </div>
+
+        <div class="exam-card p-4 text-center">
+          <p class="text-muted small mb-3">Pastikan Anda telah memeriksa kembali seluruh jawaban Pilihan Ganda dan Uraian sebelum mengirim.</p>
+          <button type="button" class="btn btn-success btn-lg fw-bold rounded-4 px-5 py-3" onclick="bukaModalReview()">
+            <i class="bi bi-send-check-fill me-2"></i> Periksa Ulang Jawabanmu / Kirim Jawaban
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="exam-card p-4 sticky-top" style="top: 20px;">
+          <h6 class="fw-bold mb-3"><i class="bi bi-grid-3x3-gap-fill text-primary me-2"></i>Status Pengerjaan</h6>
+          
+          <small class="text-muted fw-semibold d-block mb-2">Pilihan Ganda:</small>
+          <div class="nav-grid mb-3" id="navGridPG"></div>
+
+          <small class="text-muted fw-semibold d-block mb-2">Uraian:</small>
+          <div class="nav-grid mb-3" id="navGridUraian"></div>
+
+          <hr>
+          <div class="d-flex justify-content-between small mb-3">
+            <span><span class="d-inline-block rounded-1 me-1" style="width:12px;height:12px;background:#10b981;"></span> Terjawab</span>
+            <span><span class="d-inline-block rounded-1 me-1" style="width:12px;height:12px;background:#ef4444;"></span> Belum Dijawab</span>
+          </div>
+
+          <div class="d-grid">
+            <button type="button" class="btn btn-primary fw-bold rounded-3" onclick="bukaModalReview()">
+              Selesai & Kirim Jawaban
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 3: KONFIRMASI SELESAI -->
+  <div id="halaman3" class="d-none mx-auto" style="max-width: 600px;">
+    <div class="exam-card overflow-hidden text-center">
+      <div class="top-accent"></div>
+      <div class="p-5">
+        <div id="iconSelesai" class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle mb-3" style="width: 80px; height: 80px; font-size: 2.5rem;">
+          <i class="bi bi-check-lg"></i>
+        </div>
+        <h2 class="fw-extrabold mb-2" id="judulSelesai">Ujian Telah Selesai!</h2>
+        <p class="text-muted mb-4" id="pesanSelesai">Jawaban Anda sedang diproses...</p>
+        <div class="bg-light rounded-4 p-3 small text-start" id="detailBuktiSelesai"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL PERIKSA ULANG & KIRIM JAWABAN -->
+<div class="modal fade" id="modalReview" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="bi bi-clipboard-check text-primary me-2"></i>Periksa Ulang Jawabanmu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="isiRingkasanReview"></div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-outline-secondary rounded-3 fw-semibold" data-bs-dismiss="modal">
+          Periksa Ulang Jawabanmu
+        </button>
+        <button type="button" class="btn btn-success rounded-3 fw-bold" onclick="kirimJawabanFinal('Selesai')">
+          <i class="bi bi-send-fill me-1"></i> Kirim Jawaban Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PERINGATAN PELANGGARAN KELUAR HALAMAN -->
+<div class="modal fade" id="modalPeringatan" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow-lg">
+      <div class="modal-body text-center p-4">
+        <div class="text-danger mb-2" style="font-size: 3.5rem;"><i class="bi bi-exclamation-octagon-fill"></i></div>
+        <h4 class="fw-extrabold text-danger mb-2" id="judulPeringatan">Peringatan Keamanan Ujian!</h4>
+        <p class="text-muted mb-4" id="teksPeringatan"></p>
+        <button type="button" class="btn btn-danger fw-bold px-4 py-2 rounded-3" data-bs-dismiss="modal">
+          Saya Mengerti & Kembali Mengerjakan
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbym6S3NI5HfKzp7QGnbF-lpZsyatk-UbIHwRytCredLuyFIdIUKzcNCOg-Icr3LAS5E/exec";
+
+  const sessionId = "SES-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+  let soalPG = [];
+  let soalUraian = [];
+  let jawabanPG = {};
+  let jawabanUraian = {};
+  let jumlahKeluar = 0;
+  let ujianAktif = false;
+  let sudahTerkirim = false;
+  let modalReviewObj = null;
+
+  function postKeServer(payloadObj) {
+    return fetch(SCRIPT_URL, {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ ...payloadObj, sessionId })
+    }).then(res => res.json());
+  }
+
+  document.getElementById("formIdentitas").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const mapel = document.getElementById("mapel").value;
+    const btn = document.getElementById("btnMulai");
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Menyiapkan Lembar Ujian...`;
+
+    fetch(`${SCRIPT_URL}?mode=soal&mapel=${encodeURIComponent(mapel)}&_t=${Date.now()}`, { redirect: "follow" })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === "success" && ((data.pg && data.pg.length > 0) || (data.uraian && data.uraian.length > 0))) {
+          soalPG = data.pg || [];
+          soalUraian = data.uraian || [];
+          mulaiSesiUjian();
+        } else {
+          alert("Soal untuk mata pelajaran " + mapel + " belum tersedia di server!");
+          btn.disabled = false;
+          btn.innerHTML = `Mulai Mengerjakan Ujian <i class="bi bi-arrow-right-circle ms-2"></i>`;
+        }
+      })
+      .catch(err => {
+        alert("Gagal terhubung ke server: " + err);
+        btn.disabled = false;
+        btn.innerHTML = `Mulai Mengerjakan Ujian <i class="bi bi-arrow-right-circle ms-2"></i>`;
+      });
+  });
+
+  function mulaiSesiUjian() {
+    document.getElementById("halaman1").classList.add("d-none");
+    document.getElementById("halaman2").classList.remove("d-none");
+
+    const nama = document.getElementById("nama").value;
+    const kelas = document.getElementById("kelas").value;
+    const nis = document.getElementById("nis").value;
+    const absen = document.getElementById("absen").value;
+    const mapel = document.getElementById("mapel").value;
+
+    document.getElementById("badgeMapel").innerText = mapel;
+    document.getElementById("headerNamaSiswa").innerText = nama;
+    document.getElementById("headerDetailSiswa").innerText = `Kelas: ${kelas} • NIS: ${nis} • No. Absen: ${absen}`;
+
+    renderLembarSoal();
+    renderNavigasi();
+    ujianAktif = true;
+
+    kirimStatusLive("Sedang Mengerjakan");
+  }
+
+  function renderLembarSoal() {
+    const pgDiv = document.getElementById("wadahSoalPG");
+    if (!soalPG.length) {
+      document.getElementById("sectionPG").classList.add("d-none");
+    } else {
+      pgDiv.innerHTML = soalPG.map(s => {
+        const listOpsi = [
+          { k: "A", t: s.a }, { k: "B", t: s.b }, { k: "C", t: s.c },
+          { k: "D", t: s.d }, { k: "E", t: s.e }
+        ].filter(o => o.t !== "");
+
+        return `
+          <div class="exam-card p-4 mb-3" id="card_pg_${s.no}">
+            <div class="d-flex gap-2 mb-3">
+              <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-2 rounded-3">No. ${s.no}</span>
+              <p class="fw-semibold mb-0 pt-1" style="white-space: pre-wrap;">${esc(s.tanya)}</p>
+            </div>
+            <div>
+              ${listOpsi.map(o => {
+                const aktif = jawabanPG[s.no] === o.k ? "terpilih" : "";
+                return `
+                  <div class="opsi-box ${aktif}" id="opsi_${s.no}_${o.k}" onclick="pilihPG(${s.no}, '${o.k}')">
+                    <div class="opsi-huruf">${o.k}</div>
+                    <div>${esc(o.t)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const urDiv = document.getElementById("wadahSoalUraian");
+    if (!soalUraian.length) {
+      document.getElementById("sectionUraian").classList.add("d-none");
+    } else {
+      urDiv.innerHTML = soalUraian.map(u => `
+        <div class="exam-card p-4 mb-3" id="card_ur_${u.no}">
+          <div class="d-flex gap-2 mb-3">
+            <span class="badge bg-success bg-opacity-10 text-success fw-bold px-3 py-2 rounded-3">Uraian ${u.no}</span>
+            <p class="fw-semibold mb-0 pt-1" style="white-space: pre-wrap;">${esc(u.tanya)}</p>
+          </div>
+          <textarea
+            class="form-control"
+            rows="4"
+            placeholder="Ketik jawaban uraian Anda di sini..."
+            oninput="isiUraian(${u.no}, this.value)"
+          ></textarea>
+        </div>
+      `).join("");
+    }
+  }
+
+  function pilihPG(no, huruf) {
+    jawabanPG[no] = huruf;
+    ["A", "B", "C", "D", "E"].forEach(k => {
+      const el = document.getElementById(`opsi_${no}_${k}`);
+      if (el) el.classList.remove("terpilih");
+    });
+    const aktif = document.getElementById(`opsi_${no}_${huruf}`);
+    if (aktif) aktif.classList.add("terpilih");
+
+    const btn = document.getElementById(`nav_pg_${no}`);
+    if (btn) btn.className = "nav-btn nav-hijau";
+  }
+
+  function isiUraian(no, teks) {
+    jawabanUraian[no] = teks;
+    const btn = document.getElementById(`nav_ur_${no}`);
+    if (btn) {
+      btn.className = `nav-btn ${teks.trim() !== "" ? "nav-hijau" : "nav-merah"}`;
+    }
+  }
+
+  function renderNavigasi() {
+    document.getElementById("navGridPG").innerHTML = soalPG.map(s => {
+      const cls = jawabanPG[s.no] ? "nav-hijau" : "nav-merah";
+      return `<button type="button" id="nav_pg_${s.no}" class="nav-btn ${cls}" onclick="scrollToEl('card_pg_${s.no}')">${s.no}</button>`;
+    }).join("");
+
+    document.getElementById("navGridUraian").innerHTML = soalUraian.map(u => {
+      const terjawab = (jawabanUraian[u.no] || "").trim() !== "";
+      const cls = terjawab ? "nav-hijau" : "nav-merah";
+      return `<button type="button" id="nav_ur_${u.no}" class="nav-btn ${cls}" onclick="scrollToEl('card_ur_${u.no}')">U${u.no}</button>`;
+    }).join("");
+  }
+
+  function scrollToEl(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function bukaModalReview() {
+    const jmlPGJawab = soalPG.filter(s => jawabanPG[s.no]).length;
+    const jmlUrJawab = soalUraian.filter(u => (jawabanUraian[u.no] || "").trim() !== "").length;
+
+    document.getElementById("isiRingkasanReview").innerHTML = `
+      <div class="bg-light p-3 rounded-3 mb-3">
+        <div class="d-flex justify-content-between mb-2">
+          <span>Pilihan Ganda Terjawab:</span>
+          <strong class="text-primary">${jmlPGJawab} dari ${soalPG.length} soal</strong>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span>Uraian Terjawab:</span>
+          <strong class="text-success">${jmlUrJawab} dari ${soalUraian.length} soal</strong>
+        </div>
+      </div>
+      <p class="text-muted small mb-0">
+        Klik <strong>Periksa Ulang Jawabanmu</strong> jika ingin mengecek kembali jawaban, atau klik <strong>Kirim Jawaban Sekarang</strong> untuk mengakhiri ujian.
+      </p>
+    `;
+    modalReviewObj = new bootstrap.Modal(document.getElementById("modalReview"));
+    modalReviewObj.show();
+  }
+
+  document.addEventListener("visibilitychange", function() {
+    if (document.hidden && ujianAktif && !sudahTerkirim) {
+      jumlahKeluar++;
+      document.getElementById("badgePelanggaran").innerHTML = `<i class="bi bi-eye-slash-fill me-1"></i> Keluar Halaman: ${jumlahKeluar} / 3`;
+
+      if (jumlahKeluar <= 3) {
+        kirimStatusLive(`Sedang Mengerjakan (Peringatan ${jumlahKeluar}/3)`);
+        document.getElementById("judulPeringatan").innerText = `Peringatan Keluar Halaman (${jumlahKeluar} / 3)`;
+        document.getElementById("teksPeringatan").innerHTML = `
+          Anda terdeteksi keluar dari halaman ujian! Jika Anda keluar <strong>lebih dari 3 kali</strong>, maka ujian dinyatakan selesai dan jawaban akan <strong>otomatis terkirim</strong>.
+        `;
+        new bootstrap.Modal(document.getElementById("modalPeringatan")).show();
+      } else {
+        alert("PERINGATAN: Anda telah keluar dari halaman ujian lebih dari 3 kali. Ujian telah selesai dan jawaban Anda otomatis terkirim!");
+        kirimJawabanFinal("Otomatis Terkirim (Keluar > 3x)");
+      }
+    }
+  });
+
+  function kirimStatusLive(statusLive) {
+    postKeServer({
+      action: "updateLive",
+      nama: document.getElementById("nama").value,
+      kelas: document.getElementById("kelas").value,
+      nis: document.getElementById("nis").value,
+      absen: document.getElementById("absen").value,
+      mapel: document.getElementById("mapel").value,
+      pelanggaran: jumlahKeluar,
+      statusLive: statusLive
+    }).catch(() => {});
+  }
+
+  function kirimJawabanFinal(statusAkhir) {
+    if (sudahTerkirim) return;
+    sudahTerkirim = true;
+    ujianAktif = false;
+
+    if (modalReviewObj) modalReviewObj.hide();
+
+    document.getElementById("halaman2").classList.add("d-none");
+    document.getElementById("halaman3").classList.remove("d-none");
+    document.getElementById("judulSelesai").innerText = "Mengirim Jawaban ke Server...";
+    document.getElementById("pesanSelesai").innerText = "Mohon jangan tutup halaman ini hingga proses selesai.";
+
+    const payload = {
+      action: "submitUjian",
+      nama: document.getElementById("nama").value,
+      kelas: document.getElementById("kelas").value,
+      nis: document.getElementById("nis").value,
+      absen: document.getElementById("absen").value,
+      mapel: document.getElementById("mapel").value,
+      pelanggaran: jumlahKeluar,
+      status: statusAkhir,
+      jawabanPG: jawabanPG,
+      jawabanUraian: jawabanUraian
+    };
+
+    postKeServer(payload)
+      .then(res => {
+        const isAuto = statusAkhir.includes("Otomatis");
+        if (isAuto) {
+          document.getElementById("iconSelesai").className = "d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-circle mb-3";
+          document.getElementById("iconSelesai").innerHTML = `<i class="bi bi-exclamation-triangle-fill"></i>`;
+        }
+        document.getElementById("judulSelesai").innerText = "Ujian Telah Selesai!";
+        document.getElementById("pesanSelesai").innerText = "Terima kasih, jawaban Anda telah berhasil direkam oleh server sekolah.";
+        document.getElementById("detailBuktiSelesai").innerHTML = `
+          <div class="d-flex justify-content-between mb-1"><span>Nama Siswa:</span><strong>${esc(payload.nama)}</strong></div>
+          <div class="d-flex justify-content-between mb-1"><span>Kelas / NIS:</span><strong>${esc(payload.kelas)} / ${esc(payload.nis)}</strong></div>
+          <div class="d-flex justify-content-between mb-1"><span>Mata Pelajaran:</span><strong>${esc(payload.mapel)}</strong></div>
+          <div class="d-flex justify-content-between mb-1"><span>Jam Selesai:</span><strong>${esc(res.jamSelesai || "-")}</strong></div>
+          <div class="d-flex justify-content-between"><span>Status Ujian:</span><strong class="${isAuto ? 'text-danger' : 'text-success'}">${esc(statusAkhir)}</strong></div>
+        `;
+      })
+      .catch(err => {
+        document.getElementById("judulSelesai").innerText = "Gagal Mengirim Jawaban";
+        document.getElementById("pesanSelesai").innerText = "Terjadi kesalahan koneksi: " + err;
+      });
+  }
+
+  function esc(str) {
+    return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+</script>
+</body>
+</html>
